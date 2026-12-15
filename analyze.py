@@ -88,7 +88,9 @@ class Result:
 
 
 def analyze(code: str, name: str, df: pd.DataFrame | None, today: pd.Timestamp) -> Result:
-    r = Result(code, name)
+    r = Result(code, name)    
+    if df is not None:
+        df = df[df.index <= today]  # 日付指定のとき、それより後の行は使わない
     if df is None or df.empty:
         r.note = "データ取得不可"
         return r
